@@ -1,0 +1,9 @@
+# Casa o conjunto de prefixes do bundle original (webpack/autoprefixer).
+# Safari/iOS >= 15.4 ainda exigem -webkit-backdrop-filter (só caiu no Safari 18),
+# mas já dispensam -webkit-filter / -webkit-text-decoration-color / ::placeholder.
+> 0.5%
+last 2 versions
+Firefox ESR
+not dead
+Safari >= 15.4
+iOS >= 15.4
