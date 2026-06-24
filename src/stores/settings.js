@@ -15,7 +15,8 @@ function flatten(obj, prefix = "") {
   for (const key in obj) {
     if (!obj.hasOwnProperty(key)) continue;
     const name = prefix ? `${prefix}-${key}` : `--${key}`;
-    if (typeof obj[key] === "object") Object.assign(out, flatten(obj[key], name));
+    if (typeof obj[key] === "object")
+      Object.assign(out, flatten(obj[key], name));
     else out[name] = obj[key];
   }
   return out;
@@ -94,7 +95,11 @@ export const useSettingsStore = defineStore("settings", {
       }
       if (main) {
         const hsl = rgbToHsl(main.r, main.g, main.b);
-        const from = hslToRgb(hsl.h, hsl.s === 0 ? hsl.s : baseFrom.s, baseFrom.l);
+        const from = hslToRgb(
+          hsl.h,
+          hsl.s === 0 ? hsl.s : baseFrom.s,
+          baseFrom.l,
+        );
         const to = hslToRgb(hsl.h, hsl.s === 0 ? hsl.s : baseTo.s, baseTo.l);
         const hover = darkenColor(main.r, main.g, main.b, 20);
         if (hsl.s === 0) this.grayscale = true;

@@ -25,15 +25,38 @@ if (import.meta.env.DEV && isBrowser()) {
       themeCache = await res.json();
     } catch (err) {
       console.warn("[mock] falha ao buscar theme.json, usando defaults", err);
-      themeCache = { main: "#7826ff", mainText: "#ffffff", shadow: true, currency: "$" };
+      themeCache = {
+        main: "#7826ff",
+        mainText: "#ffffff",
+        shadow: true,
+        currency: "$",
+      };
     }
     return themeCache;
   };
 
   const pendings = [
-    { Number: 1, Vehicle: "Pfister 811", Value: 12500, Class: 6, Scratch: true },
-    { Number: 2, Vehicle: "Ocelot Pariah", Value: 8000, Class: 5, Scratch: false },
-    { Number: 3, Vehicle: "Annis Elegy RH8", Value: 3200, Class: 3, Scratch: true },
+    {
+      Number: 1,
+      Vehicle: "Pfister 811",
+      Value: 12500,
+      Class: 6,
+      Scratch: true,
+    },
+    {
+      Number: 2,
+      Vehicle: "Ocelot Pariah",
+      Value: 8000,
+      Class: 5,
+      Scratch: false,
+    },
+    {
+      Number: 3,
+      Vehicle: "Annis Elegy RH8",
+      Value: 3200,
+      Class: 3,
+      Scratch: true,
+    },
   ];
 
   const callbacks = {

@@ -167,7 +167,9 @@ onMounted(() => {
             <Active v-else />
           </div>
         </div>
-        <div class="flex-1 space-y-4 flex flex-col items-stretch overflow-hidden">
+        <div
+          class="flex-1 space-y-4 flex flex-col items-stretch overflow-hidden"
+        >
           <p class="text-xl">Contratos Pendentes</p>
           <div
             v-if="settings.searching.pendings"
