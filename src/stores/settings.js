@@ -31,23 +31,10 @@ export const useSettingsStore = defineStore("settings", {
     pendings: [],
     searching: { active: false, pendings: false },
     progress: 0,
-    interval: null,
-    grayscale: false,
-    currency: "$",
-    shadow: true,
-    theme: {
-      main: "120 38 255",
-      mainText: "255 255 255",
-      mainHover: "96 30 204",
-      from: "8 2 18",
-      to: "14 3 31",
-    },
+    interval: null
   }),
 
   getters: {
-    styles() {
-      return flatten(this.theme);
-    },
     experienceLevel() {
       let level = 0;
       let current = 0;
@@ -77,47 +64,6 @@ export const useSettingsStore = defineStore("settings", {
   },
 
   actions: {
-    async loadTheme() {
-      const data = await fetchNui("Theme", {}, "vrp");
-      if (!data) return;
-
-      this.shadow = data.shadow;
-      this.currency = data.currency;
-
-      const baseFrom = rgbToHsl(18, 4, 2);
-      const baseTo = rgbToHsl(31, 6, 3);
-      const rn = resourceName();
-
-      let main = hexToRgb(data.main);
-      if (data.scripts?.[rn]?.main) {
-        const scriptMain = hexToRgb(data.scripts[rn].main);
-        if (scriptMain) main = scriptMain;
-      }
-      if (main) {
-        const hsl = rgbToHsl(main.r, main.g, main.b);
-        const from = hslToRgb(
-          hsl.h,
-          hsl.s === 0 ? hsl.s : baseFrom.s,
-          baseFrom.l,
-        );
-        const to = hslToRgb(hsl.h, hsl.s === 0 ? hsl.s : baseTo.s, baseTo.l);
-        const hover = darkenColor(main.r, main.g, main.b, 20);
-        if (hsl.s === 0) this.grayscale = true;
-        this.theme.main = `${main.r} ${main.g} ${main.b}`;
-        this.theme.mainHover = `${hover.r} ${hover.g} ${hover.b}`;
-        this.theme.from = `${from.r} ${from.g} ${from.b}`;
-        this.theme.to = `${to.r} ${to.g} ${to.b}`;
-      }
-
-      let mainText = hexToRgb(data.mainText);
-      if (data.scripts?.[rn]?.mainText) {
-        const scriptText = hexToRgb(data.scripts[rn].mainText);
-        if (scriptText) mainText = scriptText;
-      }
-      if (mainText)
-        this.theme.mainText = `${mainText.r} ${mainText.g} ${mainText.b}`;
-    },
-
     updateTimer() {
       if (this.progress <= 0) {
         clearInterval(this.interval);
